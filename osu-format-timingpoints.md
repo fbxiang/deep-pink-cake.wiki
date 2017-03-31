@@ -32,7 +32,7 @@
 
 其中未研究的参数一般和声音或者画面效果有关有关。EffectFlags也是画面效果，Kiai是指osu! std中粉饼闪烁的那段高潮部分。
 
-## 时间换算
+## Time Convertion
 
 值得注意的是，Offset是以毫秒为单位的时间，并且在osu中以double来存储和读写，但现实中见到的一般是整数。
 Osu源码中采用以下时间/速度换算方法：
@@ -42,7 +42,7 @@ Osu源码中采用以下时间/速度换算方法：
     BPM = BeatLength > 0 ? 60000 / BeatLength : 0;
 ```
 
-## BeatLength属性
+## BeatLength Attribute And Slider Speeds
 
 BeatLength属性的正、负取值意义不同。
 
