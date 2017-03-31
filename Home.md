@@ -1,9 +1,9 @@
 Welcome to the deep-pink-cake wiki!
 
-# Information of osu file format
+# Information Of Osu File Format
 
 [Read this wiki](osu-format)
 
-# Information of sonic visualizer
+# Information Of Sonic Visualizer
 
 [Read this wiki](sonic-visualiser-interface)
