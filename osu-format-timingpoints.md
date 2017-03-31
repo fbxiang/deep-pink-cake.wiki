@@ -62,7 +62,7 @@ BeatLength属性的正、负取值意义不同。
     slider.VirtualEndTime = (int)Math.Floor(slider.SpatialLength * currentBeatLength * slider.SegmentCount * 0.01 / (beatmap.SliderMultiplier / currentSliderSpeedPercent) + slider.StartTime);
 ```
 
-值得注意的是，currentSliderSpeedPercent和currentBeatLength指的是**滑条起始时间时的数值**。也就是说，在滑条滑动过程中出现的任何TimingPoints对滑条的长度不会再有任何影响。
+值得注意的是，currentSliderSpeedPercent和currentBeatLength指的是**滑条起始时间时的对应数值**。也就是说，在滑条滑动过程中出现的任何TimingPoints对滑条的长度不会再有任何影响。
 
 另外补充说明一点，上述代码在osu源码中有一段注释：we call it virtual,because in some cases the "endtime" != true EndTime，但没有说明原因。问了一个以前写过osu外挂的老司机，老司机说这个公式会在某些特定情况下不成立，但也想不起来是什么情况下了，并且建议先暂且当它成立。所以说，上面那个公式可能有潜在的问题，但在正常情况下它应该还是对的。
 
