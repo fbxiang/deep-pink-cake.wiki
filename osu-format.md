@@ -1,21 +1,21 @@
 # Osu File Format
-����Osu�ļ���ʽ��Wiki��ҳ�棬ÿ����ģ��Ĺ��ֱܷ��ڲ�ͬ��ҳ���в鿴��
+关于Osu文件格式的Wiki总页面，每个子模块的功能分别在不同的页面中查看。
 
-## overall
-Osu�ļ��ĸ�ʽΪ��ini��ʽ���ɶ��Section���������Ű�Χ���Լ�ÿ��Section�еļ�ֵ�Թ��ɡ�
-��ֵ��ȱʧʱ��������Ӧ��ֵ��ȱʡֵ������
+## Overall
+Osu文件的格式为类ini格式，由多个Section（被方括号包围）以及每个Section中的键值对构成。
+键值对缺失时，键所对应的值由缺省值决定。
 
 ## General, Editor, Metadata, Difficulty Sections
-�⼸��Sections�����������ļ���һЩ������[Wikiҳ��](osu-format-general)
+这几个Sections定义了谱面文件的一些参数。[Wiki页面](osu-format-general)
 
 ## Events Section
-�������汳���仯�������Ǻ���Ҫ��[Wikiҳ��](osu-format-events)
+描述谱面背景变化。并不是很重要。[不存在的Wiki页面](osu-format-events)
 
 ## TimingPoints Section
-�����������仯��Ϣ���Լ��涨�����ٶȱ仯��[Wikiҳ��](osu-format-timingpoints)
+描述谱面节奏变化信息，以及规定滑条速度变化。[Wiki页面](osu-format-timingpoints)
 
 ## Colours Section
-����۱����������������ɫ������[Wikiҳ��](osu-format-colours)
+定义粉饼或者其他物件的颜色常量。[不存在的Wiki页面](osu-format-colours)
 
 ## HitObjects Section
-�������������е���Ϸ���壨�۱���������ת�̣�����ģʽ������ȣ���[Wikiҳ��](osu-format-hitobjects)
+描述谱面中所有的游戏物体（粉饼，滑条，转盘，其他模式的物件等）。[Wiki页面](osu-format-hitobjects)
