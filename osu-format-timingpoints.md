@@ -56,7 +56,7 @@ BeatLength属性的正、负取值意义不同。
         currentBeatLength = timingPoint.BeatLength;
 ```
 
-一个滑条的长度由滑条本身的SpatialLength和SegmentCount两个属性，以及地图属性中的SliderMultiplier固定值，以及当前的currentSliderSpeedPercent和currentBeatLength共同决定：
+一个滑条的时间长度由滑条本身的SpatialLength和SegmentCount两个属性，以及地图属性中的SliderMultiplier固定值，以及当前的currentSliderSpeedPercent和currentBeatLength共同决定：
 
 ```C#
     slider.EndTime = (int)Math.Floor(slider.SpatialLength * currentBeatLength * slider.SegmentCount * 0.01 / (beatmap.SliderMultiplier / currentSliderSpeedPercent) + slider.StartTime);
