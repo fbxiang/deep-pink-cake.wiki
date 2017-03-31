@@ -6,4 +6,4 @@ Welcome to the deep-pink-cake wiki!
 
 # Information of sonic visualizer
 
-[Read this wiki](sonic visualiser interface)
+[Read this wiki](sonic-visualiser-interface)
