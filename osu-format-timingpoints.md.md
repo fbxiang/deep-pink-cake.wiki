@@ -65,3 +65,19 @@ BeatLength属性的正、负取值意义不同。
 值得注意的是，currentSliderSpeedPercent和currentBeatLength指的是**滑条起始时间时的数值**。也就是说，在滑条滑动过程中出现的任何TimingPoints对滑条的长度不会再有任何影响。
 
 另外补充说明一点，上述代码在osu源码中有一段注释：we call it virtual,because in some cases the "endtime" != true EndTime，但没有说明原因。问了一个以前写过osu外挂的老司机，老司机说这个公式会在某些特定情况下不成立，但也想不起来是什么情况下了，并且建议先暂且当它成立。所以说，上面那个公式可能有潜在的问题，但在正常情况下它应该还是对的。
+
+## Reconstruct Beats And Bars
+
+有了上述信息之后非常容易重构出这首歌的拍位和小节线位置，按照如下准则：
+
+[1] 从前往后扫描满足BeatLength > 0的TimingPoints（BeatLength < 0的那些对节拍没有影响）；
+[2] 当前TimingPoint的Offset到下一TimingPoint的Offset（或无穷远处）是该TimingPoint的作用域；
+[3] 在该TimingPoint的作用域上，每隔BeatLength毫秒插入一个Beat；
+[4] 从当前TimingPoint的起始Beat开始的第i个Beat，如果满足i>=0，i%TimeSignature==0，那么这个Beat是一个Bar Start（小节线）；
+[5] 在变速曲中，如果两个Beat距离过近，仅保留后面那个。
+
+但是要注意，这种方法存在如下的问题：
+[1] Bar Start的标注可能是错的，即使对于Ranked曲子来说；
+[2] TimeSignature或者BeatDivisor可能是错的，即使对于Ranked曲子来说；
+[3] 由于变速曲频繁出现TimingPoint信息，因此可能会有大量多余的Beat位点被生成，需要人工检查和清除。（例如：[Apocalyptica - Hall of the Mountain King](https://osu.ppy.sh/s/340399)）
+
