@@ -12,7 +12,7 @@
 
 每一行表示一个TimingPoint，它由8个由逗号分隔的项组成，格式为：
 
-    Offset,BeatLength,TimeSignature,SampleSet,CustomSamples,Volumn,TimingChange,EffectFlag
+    Offset,BeatLength,TimeSignature,SampleSet,CustomSamples,Volumn,TimingChange,EffectFlags
 
 但是有的谱面（特别是很久以前的那种）可能会缺失这些项的一些后缀，但至少保留前两个项。比如，以下格式都是合法的TimingPoint：
 
