@@ -11,5 +11,5 @@
 | Version          | string | 难度标记                                                                           |
 | BeatmapID        | int    | 当前osu文件在官网上的id。不保证正确，并且不保证在osu文件中有这个值。               |
 | BeatmapSetID     | int    | 这个mapset在官网上的id。不保证正确，并且不保证在osu文件中有这个值。                |
-| SliderTickRate   | float  | 表明SliderTick出现的频率。它决定了小圈圈在Slider中出现的频率，但不影响Slider的速度。 |
-| SliderMultiplier | float  | 表明Slider的速度。详细功能见[TimingPoints页面](osu-format-timingpoints)         |
+| SliderTickRate   | float  | 描述SliderTick出现的频率。它决定了小圈圈在Slider中出现的频率，但不影响Slider本身的时间长度或滑动速度。 |
+| SliderMultiplier | float  | 描述Slider的相对速度变化。详细功能见[TimingPoints页面](osu-format-timingpoints)         |
