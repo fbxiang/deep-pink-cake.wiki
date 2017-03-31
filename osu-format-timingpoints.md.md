@@ -34,15 +34,19 @@ Logo          : True
 | CustomSamples | int  | 未研究                                                          |
 | Volumn        | int  | 未研究                                                          |
 | TimingChange  | bool | 一般指BPM是否变更，由于BeatLength的存在似乎可以无视                    |
-| EffectFlag    | int  | 未研究                                                          |
+| EffectFlags    | enum  | 0: 无; 1: Kiai; 8: OmitFirstBarLine                                                          |
+
+其中未研究的参数一般和声音或者画面效果有关有关。EffectFlags也是画面效果，Kiai是指osu! std中粉饼闪烁的那段高超部分。
 
 ## 时间换算
 
 值得注意的是，Offset是以毫秒为单位的时间，并且在osu中以double来存储和读写，但现实中见到的一般是整数。
 Osu源码中采用以下时间/速度换算方法：
 
+```C#
     Position = BeatLength / 1000.0; // Position为两个Beat的间隔秒数
     BPM = BeatLength > 0 ? 60000 / BeatLength : 0;
+```
 
 ## BeatLength属性
 
@@ -51,15 +55,19 @@ BeatLength属性的正、负取值意义不同。
 * 当BeatLength > 0时，一般表明BPM发生变更，需要重新计算该点之后的BPM以及节拍位点，在Osu中它用变量currentBeatLength来表示，该变量初始化为第一个满足BeatLength > 0的TimingPoint的BeatLength值。
 * 当BeatLength < 0时，表明滑条的速度发生变更。在Osu中它用变量double currentSliderSpeedPercent来表示，该变量初值为1。
 
-    if(timingPoint.BeatLength < 0)
+```C#
+    if(timingPoint.BeatLength < 0) 
         currentSliderSpeedPercent = -timingPoint.BeatLength / 100.0;
-    else
+    else 
         currentBeatLength = timingPoint.BeatLength;
+```
 
 一个滑条的长度由滑条本身的SpatialLength和SegmentCount两个属性，以及地图属性中的SliderMultiplier固定值，以及当前的currentSliderSpeedPercent和currentBeatLength共同决定：
 
+```C#
     slider.EndTime = (int)Math.Floor(slider.SpatialLength * currentBeatLength * slider.SegmentCount * 0.01 / (beatmap.SliderMultiplier / currentSliderSpeedPercent) + slider.StartTime);
+```
 
 值得注意的是，currentSliderSpeedPercent和currentBeatLength指的是**滑条起始时间时的数值**。也就是说，在滑条滑动过程中出现的任何TimingPoints对滑条的长度不会再有任何影响。
 
-另外补充说明一点，上述代码在osu源码中有一段注释：we call it virtual,because in some cases the "endtime" != true EndTime，问了一个以前写过osu挂的老司机，也说这个公式会在某些特定情况下不成立，但他也想不起来是什么情况下了，并且建议先暂且当它成立。所以说，上面那个公式可能有潜在的问题，但在正常情况下它应该还是对的。
+另外补充说明一点，上述代码在osu源码中有一段注释：we call it virtual,because in some cases the "endtime" != true EndTime，但没有说明原因。问了一个以前写过osu外挂的老司机，老司机说这个公式会在某些特定情况下不成立，但也想不起来是什么情况下了，并且建议先暂且当它成立。所以说，上面那个公式可能有潜在的问题，但在正常情况下它应该还是对的。
