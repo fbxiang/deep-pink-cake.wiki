@@ -1,9 +1,3 @@
-Title         : Welcome
-Author        : You
-Logo          : True
-
-[TITLE]
-
 # TimingPoints Section
 这个Section规定了osu的节奏信息和滑条速度变化。这部分文件的存储格式比较玄学，如果有什么没有解释清楚的地方，可以查看osu源码（in C#）。
 
