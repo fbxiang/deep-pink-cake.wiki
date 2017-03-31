@@ -1,14 +1,8 @@
-Title         : Welcome
-Author        : You
-Logo          : True
-
-[TITLE]
-
 # General, Editor, Metadata, Difficulty Sections
 
 有一些很有用的属性，罗列如下：
 
-| 键               | 值类型 | 功能                                                                               |
+| 键               | 类型 | 功能                                                                               |
 | :----------------|:-------| :----------------------------------------------------------------------------------|
 | AudioFilename    | string | 不解释                                                                             |
 | Mode             | enum   | 0: std; 1: takio; 2: ctb; 3: maina                                                 |
