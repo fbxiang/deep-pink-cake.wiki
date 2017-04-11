@@ -33,4 +33,4 @@ spatial_length: int/float]
 More details please [read this wiki](osu-format-hitobjects)
 
 ## functions
-`osu-load_hit_objects` - load the osu hit objects in the format `[HitObject]`
+`osu.load_hit_objects` - load the osu hit objects in the format `[HitObject]`
