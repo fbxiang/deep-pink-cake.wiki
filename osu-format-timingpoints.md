@@ -51,9 +51,14 @@ BeatLength属性的正、负取值意义不同。
 
 ```C#
     if(timingPoint.BeatLength < 0) 
+    {
         currentSliderSpeedPercent = -timingPoint.BeatLength / 100.0;
+    }
     else 
+    {
+        currentSliderSpeedPercent = 1.0;
         currentBeatLength = timingPoint.BeatLength;
+    }
 ```
 
 一个滑条的时间长度由滑条本身的SpatialLength和SegmentCount两个属性，以及地图属性中的SliderMultiplier固定值，以及当前的currentSliderSpeedPercent和currentBeatLength共同决定：
