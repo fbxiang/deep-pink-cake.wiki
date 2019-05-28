@@ -5,7 +5,7 @@
 | 键               | 类型 | 功能                                                                               |
 | :----------------|:-------| :----------------------------------------------------------------------------------|
 | AudioFilename    | string | 不解释                                                                             |
-| Mode             | enum   | 0: std; 1: takio; 2: ctb; 3: maina                                                 |
+| Mode             | enum   | 0: std; 1: takio; 2: ctb; 3: mania                                                 |
 | BeatDivisor      | int    | 1-9之间的整数，缺省值为4，表示节拍数（Metre Number）                               |
 | Title            | string | 不解释                                                                             |
 | Version          | string | 难度标记                                                                           |
