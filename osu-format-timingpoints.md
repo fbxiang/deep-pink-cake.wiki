@@ -27,7 +27,7 @@
 | SampleSet     | int  | 未研究                                                          |
 | CustomSamples | int  | 未研究                                                          |
 | Volumn        | int  | 未研究                                                          |
-| TimingChange  | bool | 一般指BPM是否变更，由于BeatLength的存在似乎可以无视                    |
+| TimingChange  | bool | 一般指BPM是否变更，~~由于BeatLength的存在似乎可以无视~~不可以无视，只有1的时候才算作节拍长度变更，详见[这](https://osu.ppy.sh/beatmapsets/3931#osu/22929)                    |
 | EffectFlags    | enum  | 0: 无; 1: Kiai; 8: OmitFirstBarLine                                                          |
 
 其中未研究的参数一般和声音或者画面效果有关有关。EffectFlags也是画面效果，Kiai是指osu! std中粉饼闪烁的那段高潮部分。
